@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+package-lock.json.bak
+
+# Environment & credentials
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Expo
+.expo/
+dist/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Logs
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

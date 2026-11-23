@@ -1,0 +1,273 @@
+{
+  "info": {
+    "_postman_id": "6b8f1f5e-1b2a-4c3b-9d2e-1a2b3c4d5e6f",
+    "name": "BookShelf API",
+    "description": "Koleksi request untuk menguji REST API BookShelf.\n\n1. Jalankan backend: npm run dev (folder backend)\n2. Pastikan database sudah di-setup: npm run db:setup\n3. Ubah collection variable baseUrl jika port/IP berbeda.\n4. Jalankan request secara berurutan untuk melihat response JSON.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Memastikan API dan koneksi database berjalan. Response 503 berarti API hidup tetapi database belum terhubung."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "GET All Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["books"]
+            },
+            "description": "Mengambil seluruh buku (21 data seed)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Book Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/9",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "9"]
+            },
+            "description": "Mengambil detail buku berdasarkan ID. Contoh ID 9 = Harry Potter and the Sorcerer's Stone."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Search Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/search?q=tolkien",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "search"],
+              "query": [{ "key": "q", "value": "tolkien" }]
+            },
+            "description": "Mencari buku berdasarkan judul atau penulis."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Books by Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books?category=3",
+              "host": ["{{baseUrl}}"],
+              "path": ["books"],
+              "query": [{ "key": "category", "value": "3" }]
+            },
+            "description": "Filter buku berdasarkan category_id. Contoh 3 = Fantasy."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Featured Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books?featured=true&sort=popular&limit=6",
+              "host": ["{{baseUrl}}"],
+              "path": ["books"],
+              "query": [
+                { "key": "featured", "value": "true" },
+                { "key": "sort", "value": "popular" },
+                { "key": "limit", "value": "6" }
+              ]
+            },
+            "description": "Contoh query yang dipakai HomeScreen untuk section Featured Books."
+          },
+          "response": []
+        },
+        {
+          "name": "POST Create Book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Refactoring\",\n  \"author\": \"Martin Fowler\",\n  \"category_id\": 6,\n  \"description\": \"Buku tentang teknik memperbaiki struktur kode tanpa mengubah perilakunya.\",\n  \"cover_url\": \"https://covers.openlibrary.org/b/isbn/9780134757599-L.jpg?default=false\",\n  \"publisher\": \"Addison-Wesley\",\n  \"publication_year\": 2018,\n  \"isbn\": \"9780134757599\",\n  \"rating\": 4.6,\n  \"pages\": 448,\n  \"is_featured\": false,\n  \"popularity\": 75\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["books"]
+            },
+            "description": "Menambah buku baru. Response 201. Jika ISBN duplikat akan mendapat 409."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Update Book",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4.8,\n  \"is_featured\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/books/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "1"]
+            },
+            "description": "Mengubah sebagian data buku. Sesuaikan ID dengan buku yang ingin diubah."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Book",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/books/22",
+              "host": ["{{baseUrl}}"],
+              "path": ["books", "22"]
+            },
+            "description": "Menghapus buku. Ganti 22 dengan ID buku hasil POST Create Book agar data seed tidak hilang."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "GET All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            },
+            "description": "Mengambil 8 kategori beserta jumlah buku (book_count)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Category Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "3"]
+            },
+            "description": "Mengambil detail kategori berdasarkan ID."
+          },
+          "response": []
+        },
+        {
+          "name": "POST Create Category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Biography\",\n  \"description\": \"Kisah hidup tokoh-tokoh inspiratif.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            },
+            "description": "Menambah kategori. Response 409 jika nama kategori sudah ada."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "GET Favorites",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/favorites",
+              "host": ["{{baseUrl}}"],
+              "path": ["favorites"]
+            },
+            "description": "Mengambil daftar buku favorit beserta detail bukunya."
+          },
+          "response": []
+        },
+        {
+          "name": "POST Add Favorite",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 9\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/favorites",
+              "host": ["{{baseUrl}}"],
+              "path": ["favorites"]
+            },
+            "description": "Menambahkan buku ke favorit. Response 201 jika baru, 200 jika sudah ada."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/favorites/9",
+              "host": ["{{baseUrl}}"],
+              "path": ["favorites", "9"]
+            },
+            "description": "Menghapus buku dari favorit berdasarkan book_id. Response 404 jika tidak ada."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

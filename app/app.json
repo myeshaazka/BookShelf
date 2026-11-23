@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "BookShelf",
+    "slug": "bookshelf",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "bookshelf",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FAF6F0",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bookshelf.app"
+    },
+    "android": {
+      "package": "com.bookshelf.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FAF6F0",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
