@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   FlatList,
   Keyboard,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -60,7 +61,20 @@ export default function ExploreScreen() {
     }
   }, [route.params?.nonce, route.params?.query, route.params?.categoryId]);
 
-  const cardWidth = (windowWidth - spacing.xl * 2 - 14) / 2;
+  const isWeb = Platform.OS === 'web';
+  const numColumns = !isWeb
+    ? 2
+    : windowWidth >= 1440
+    ? 6
+    : windowWidth >= 1100
+    ? 5
+    : windowWidth >= 840
+    ? 4
+    : windowWidth >= 600
+    ? 3
+    : 2;
+  const columnGap = 16;
+  const cardWidth = (windowWidth - spacing.xl * 2 - columnGap * (numColumns - 1)) / numColumns;
 
   const resetFilters = () => {
     setSearch('');
@@ -198,9 +212,10 @@ export default function ExploreScreen() {
   return (
     <Screen>
       <FlatList
+        key={`explore-grid-${numColumns}`}
         data={booksList}
         keyExtractor={(item) => `explore-book-${item.id}`}
-        numColumns={2}
+        numColumns={numColumns}
         columnWrapperStyle={styles.column}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
